@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Aarin Redij — Content Strategist | Relocating to Dubai</title>
+    <title>Aarin Redij — Content Strategist · Relocating to Dubai</title>
     <meta name="description"
-        content="Content strategist, creative director and campaign lead, relocating from Mumbai to Dubai in December 2026. Content strategy, reels and campaigns for luxury, hospitality and fashion brands across Dubai and the UAE.">
+        content="Content strategist and creative director for premium fashion, hospitality and lifestyle brands. 2.2M-view reel, 93% non-follower reach. Dubai, Jan 2027.">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,8 +16,8 @@
     <link rel="canonical" href="https://www.aarinredij.work/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.aarinredij.work/">
-    <meta property="og:title" content="Aarin Redij — Content Strategist">
-    <meta property="og:description" content="Content strategist, creative director and campaign lead, relocating from Mumbai to Dubai in December 2026. Strategy, reels and campaigns for luxury, hospitality and fashion brands.">
+    <meta property="og:title" content="Aarin Redij — Content Strategist · Relocating to Dubai">
+    <meta property="og:description" content="Content strategist and creative director for premium fashion, hospitality and lifestyle brands. 2.2M-view reel, 93% non-follower reach. Dubai, Jan 2027.">
     <meta property="og:image" content="https://www.aarinredij.work/images/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -132,11 +132,20 @@
             position: relative;
             height: 100vh;
             height: 100svh;
-            min-height: 560px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .hero-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            overflow: hidden
+            padding-top: 64px
         }
 
         /* rows 1–2 run behind the photo box; row 3 runs in front and inverts over it */
@@ -169,7 +178,7 @@
             display: flex;
             white-space: nowrap;
             font-family: var(--display);
-            font-size: clamp(84px, 16vw, 240px);
+            font-size: clamp(64px, min(14vw, 19vh), 230px);
             line-height: .98;
             text-transform: uppercase
         }
@@ -204,9 +213,9 @@
             position: absolute;
             z-index: 1;
             left: 50%;
-            top: 50%;
-            transform: translate(-50%, -46%);
-            width: min(27vw, 360px);
+            top: calc(50% + 32px);
+            transform: translate(-50%, -50%);
+            height: min(calc(100% - 84px), calc(27vw * 1.4667), 528px);
             aspect-ratio: 3/4.4;
             /* top edge stays slightly see-through so row 1 ghosts through it */
             background: linear-gradient(to bottom, rgba(60, 61, 64, .5) 0, rgba(60, 61, 64, .5) 20%, #3c3d40 34%)
@@ -220,19 +229,69 @@
         }
 
         .hero-foot {
-            position: absolute;
+            position: relative;
             z-index: 3;
-            bottom: 22px;
-            left: 24px;
-            right: 24px;
+            padding: 22px 24px 20px;
+            background: var(--paper);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 15px;
+            flex-direction: column;
+            gap: 18px
+        }
+
+        .clocks {
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: .08em;
-            text-transform: uppercase
+            text-transform: uppercase;
+            border-top: 1px solid var(--line);
+            padding-top: 14px
         }
+
+        .hero-copy {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px
+        }
+
+        .hero-text { max-width: 560px }
+
+        .hero-text h1 {
+            font-family: var(--body);
+            font-size: clamp(20px, 2vw, 28px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            margin: 0 0 8px
+        }
+
+        .hero-text p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4a4d52;
+            margin: 0
+        }
+
+        .hero-btns { display: flex; gap: 10px; flex-shrink: 0 }
+
+        .hbtn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 22px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            transition: background .3s, color .3s
+        }
+
+        .hbtn:hover { background: var(--accent) }
+
+        .hbtn-ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) }
+
+        .hbtn-ghost:hover { background: var(--ink); color: #fff }
 
         /* ---------- generic ---------- */
         section {
@@ -1070,7 +1129,7 @@
             }
 
             .hero-photo {
-                width: 62vw
+                height: min(calc(100% - 84px), calc(62vw * 1.4667))
             }
 
             .row {
@@ -1078,13 +1137,15 @@
             }
 
             .hero-foot {
-                left: 16px;
-                right: 16px;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-                font-size: 13px
+                padding: 18px 16px 16px;
+                gap: 14px
             }
+
+            .hero-copy { flex-direction: column; align-items: flex-start; gap: 14px }
+
+            .hero-text { max-width: none }
+
+            .clocks { font-size: 11px }
 
             .project,
             .project:nth-child(even) {
@@ -1363,6 +1424,7 @@
 
     <!-- 01 HERO -->
     <div class="hero" id="top">
+        <div class="hero-stage">
         <div class="hero-photo">
             <img src="images/hero.webp" alt="Aarin Redij" width="624" height="832" fetchpriority="high">
         </div>
@@ -1384,8 +1446,19 @@
                 </div>
             </div>
         </div>
+        </div>
         <div class="hero-foot">
-            <div class="clocks"><span>Available from Dec 2026 · Relocating to Dubai</span> <span><span class="sep">· </span><span id="clock">--:--</span> IST · <span id="clock-dxb">--:--</span> GST</span></div>
+            <div class="hero-copy">
+                <div class="hero-text">
+                    <h1>I plan it. I direct it. I prove it worked.</h1>
+                    <p>Content strategist for premium fashion, hospitality and lifestyle brands. One reel at 2.2M views. 93% of a fashion label's reach from people who didn't follow it yet.</p>
+                </div>
+                <div class="hero-btns">
+                    <a class="hbtn" href="#work">View work ↓</a>
+                    <a class="hbtn hbtn-ghost" href="Aarin-Redij-CV.pdf" download>Download CV</a>
+                </div>
+            </div>
+            <div class="clocks"><span>Relocating to Dubai (Target: Jan 2027) | Available for Remote Interviews &amp; Visa Sponsorship Upon Offer</span> <span><span class="sep">· </span><span id="clock">--:--</span> IST · <span id="clock-dxb">--:--</span> GST</span></div>
         </div>
     </div>
 
@@ -1395,8 +1468,8 @@
             <div class="tag">(01) About</div>
             <p>Premium brands don't need more content.<strong class="lead-em">They need the right content.</strong></p>
             <p>I'm a content strategist and creative director who starts with the numbers, finds the story worth
-                telling, and directs it on set until it looks as good as it performs. Fashion, hospitality, lifestyle:
-                10+ brands, millions of views. Mumbai-made, Dubai-bound.</p>
+                telling, and directs it on set until it looks as good as it performs. Fashion, hospitality, F&amp;B and B2B:
+                6+ brands, millions of views. Mumbai-made, Dubai-bound.</p>
         </div>
     </section>
 
@@ -1414,11 +1487,10 @@
                         <div class="p-index">(01)</div>
                         <h3 class="p-title display">RUA by Juhi</h3>
                         <div class="p-cat">Fashion / Couture · 2026</div>
-                        <p class="p-line">From 324 to 1,100+ followers in under two months — by letting the craft do the
-                            talking.</p>
+                        <p class="p-line">324 to 1,140 followers and 224K views in 30 days, by letting the craft do the talking.</p>
                         <div class="p-stat">
                             <div><b>3.5×</b><span>followers</span></div>
-                            <div><b>168K</b><span>views / 30 days</span></div>
+                            <div><b>224K</b><span>views in 30 days</span></div>
                         </div>
                     </div>
                     <div class="p-media">
@@ -1471,10 +1543,10 @@
         <div class="wrap">
             <div class="tag" style="color:#7d8087">(02) In numbers</div>
             <div class="num-grid reveal">
-                <div class="num"><b>10+</b><span>brands built and grown</span></div>
                 <div class="num"><b>2.2M</b><span>views on a single reel for a premium fleet brand</span></div>
-                <div class="num"><b>168K</b><span>views in 30 days for one fashion client</span></div>
-                <div class="num"><b>3.5×</b><span>follower growth for a couture label in under two months</span></div>
+                <div class="num"><b>93%</b><span>of a fashion label's views came from non-followers</span></div>
+                <div class="num"><b>22×</b><span>follower growth for a B2B fleet company</span></div>
+                <div class="num"><b>6+</b><span>brands across fashion, hospitality, F&amp;B and B2B</span></div>
             </div>
         </div>
     </section>
@@ -1516,10 +1588,9 @@
                             <div class="pills"><span>Founder Reels</span><span>Process Films</span><span>Product Shoots</span></div>
                         </div>
                         <div class="svc-item">
-                            <h3 class="display">Performance Content</h3>
-                            <p>I turn top-performing posts into paid ads and track what actually drives reach, saves and
-                                sales.</p>
-                            <div class="pills"><span>Meta Ads</span><span>Analytics</span><span>A/B Testing</span><span>Reporting</span></div>
+                            <h3 class="display">Reporting &amp; Optimisation</h3>
+                            <p>I read the insights every month, report what moved and rewrite the plan around what's working.</p>
+                            <div class="pills"><span>Monthly Reports</span><span>Shares &amp; Saves</span><span>Plan Rewrites</span></div>
                         </div>
                         <div class="svc-item">
                             <h3 class="display">Campaigns</h3>
@@ -1542,15 +1613,13 @@
             <img src="images/about.jpg" alt="Aarin Redij directing on set" width="1200" height="2122" loading="lazy">
             <div>
                 <div class="tag">(About me)</div>
-                <p>I'm the strategist who stays on set, writes the hook, reads the insights and rewrites the plan when
-                    the numbers say so.</p>
-                <p>Strategy is only as good as what makes it to the feed, so I don't hand over a deck and disappear.
-                    Every brand gets the same process: find what the audience actually shares, build pillars around it,
-                    direct the shoots, then put paid spend behind the posts that prove themselves. That took a couture
-                    label from 324 to 1,140 followers and a corporate fleet to a 2.2M-view reel. Different worlds, same
-                    question: why would someone stop scrolling for you? Now I'm bringing that to Dubai's luxury,
-                    hospitality and lifestyle brands.</p>
-                <div class="sign">Aarin Redij — Content Strategist · Mumbai → Dubai, Dec 2026</div>
+                <p>I'm a content strategist and creative director who plans from the data and stays on set until it's right.</p>
+                <p>I don't hand over a deck and disappear: I audit what the audience actually shares, build the pillars
+                    around it, write the hooks, direct the shoots and report what moved. That approach took a couture
+                    label from 324 to 1,140 followers, with 93% of views from new audiences, and gave a corporate fleet a
+                    2.2M-view reel. I've led content for 6+ brands across fashion, hospitality, F&amp;B and B2B, managing
+                    15+ freelancers on shoots. Now I'm bringing that to Dubai's brands and agencies.</p>
+                <div class="sign">Aarin Redij · Content Strategist · Mumbai → Dubai</div>
             </div>
         </div>
     </section>
@@ -1560,8 +1629,8 @@
         <div class="wrap">
             <div class="tag" style="color:#7d8087">(Contact)</div>
             <h2 class="display reveal">Hiring for content? Let's talk.</h2>
-            <p class="avail"><i></i>Available from December 2026 · Relocating to Dubai · Full-time roles</p>
-            <p class="sub">Tell me where you are and where you want to be. I reply within 24 hours.</p>
+            <p class="avail"><i></i>Relocating to Dubai (Target: Jan 2027) | Available for Remote Interviews &amp; Visa Sponsorship Upon Offer</p>
+            <p class="sub">Tell me about the role. I reply within 24 hours.</p>
             <div class="cta-row">
                 <a class="cta" href="https://wa.me/919702369397?text=Hi%20Aarin%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Get in touch →</a>
                 <a class="cta cta-ghost" href="Aarin-Redij-CV.pdf" download>Download CV</a>
@@ -1573,166 +1642,11 @@
             </div>
             <footer>
                 <span>© 2026 Aarin Redij</span>
-                <span>Mumbai · Dubai · Working worldwide</span>
+                <span>Mumbai → Dubai</span>
                 <a href="#top">Back to top ↑</a>
             </footer>
         </div>
     </section>
-
-    <!-- ================= CASE STUDY PAGES ================= -->
-    <button class="case-close" id="closeCase" hidden>Close ✕</button>
-
-    <div class="case" id="case-rua">
-        <div class="case-inner">
-            <div class="tag">Case study (01)</div>
-            <h1 class="display">RUA by Juhi</h1>
-            <div class="meta">
-                <div><small>Year</small><span>2026</span></div>
-                <div><small>Role</small><span>Content strategy, Instagram growth, shoots</span></div>
-                <div><small>Category</small><span>Fashion / Couture</span></div>
-                <div><small>Status</small><span>Retainer</span></div>
-            </div>
-            <div class="ph hero-media">Hero visual — block-print reel (embed or screen recording)</div>
-            <div class="block">
-                <h4>Challenge</h4>
-                <p>A handcrafted couture label with beautiful work and a camera-shy founder. The feed was posting
-                    outfits, but outfits alone weren't getting shared, and the bio link was getting zero taps.</p>
-            </div>
-            <div class="block">
-                <h4>Insight</h4>
-                <p>We audited every post and found that <strong>shares, not likes, drive follows</strong>. The
-                    block-printing and embroidery process videos were being sent to friends; plain outfit reveals were
-                    not. 93% of views were coming from people who didn't follow the brand yet — the reach was there, it
-                    just needed the right content to convert.</p>
-            </div>
-            <div class="block">
-                <h4>What we did</h4>
-                <ul>
-                    <li>Full Instagram audit and SEO audit, with a client-facing growth report</li>
-                    <li>A content-pillar system ranked by real performance (process reveals as the hero pillar)</li>
-                    <li>A phased reel calendar: BTS craft reels, styling and draping reels, and founder-led reels</li>
-                    <li>"The Voice Note" — a founder reel format built for a founder who doesn't want to be on camera
-                    </li>
-                    <li>A 7-day story series to celebrate the 1K milestone and push a hero outfit</li>
-                </ul>
-            </div>
-            <div class="block">
-                <h4>Result</h4>
-                <div class="results">
-                    <div><b>324 → 1,140</b><span>followers, Jul → Sep 2026</span></div>
-                    <div><b>168K</b><span>views in 30 days, 89–92% of reach from reels</span></div>
-                    <div><b>70.1K</b><span>views on the top reel; another reel alone brought 383 follows</span></div>
-                </div>
-            </div>
-            <div class="gallery">
-                <div class="ph">Reel 1 — block print</div>
-                <div class="ph">Reel 2 — embroidery BTS</div>
-                <div class="ph">Reel 3 — founder voice note</div>
-                <div class="ph wide" style="aspect-ratio:16/9">Audit / strategy deck slides</div>
-                <div class="ph" style="aspect-ratio:auto">1K story series</div>
-            </div>
-            <div class="next" data-case="luma"><small>Next project</small><span class="display">Luma Alibaug →</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="case" id="case-luma">
-        <div class="case-inner">
-            <div class="tag">Case study (02)</div>
-            <h1 class="display">Luma Alibaug</h1>
-            <div class="meta">
-                <div><small>Year</small><span>2026</span></div>
-                <div><small>Role</small><span>Content strategy, captions, creative direction, campaigns</span></div>
-                <div><small>Category</small><span>Luxury Hospitality</span></div>
-                <div><small>Status</small><span>Delivered (Jan–Feb 2026)</span></div>
-            </div>
-            <div class="ph hero-media">Hero visual — villa at golden hour</div>
-            <div class="block">
-                <h4>Challenge</h4>
-                <p>Alibaug is full of villas that look the same online — a pool, a sunset, a booking number. Luma needed
-                    to feel like an experience worth the drive from Mumbai, not just another listing.</p>
-            </div>
-            <div class="block">
-                <h4>Insight</h4>
-                <p>People don't book a stay, they book a feeling. The content had to sell the weekend — slow mornings,
-                    the beach, the people you'd go with — so the villa became the setting, not the subject.</p>
-            </div>
-            <div class="block">
-                <h4>What we did</h4>
-                <ul>
-                    <li>A content strategy built around the guest experience, not the property</li>
-                    <li>Caption copy in a calm, premium tone of voice</li>
-                    <li>Creative briefs for every shoot and post</li>
-                    <li>Campaign execution and performance tracking through the season</li>
-                </ul>
-            </div>
-            <div class="block">
-                <h4>Result</h4>
-                <div class="todo">[ADD: one number — enquiries, bookings, reach or followers — or a short quote from the
-                    owner]</div>
-            </div>
-            <div class="gallery">
-                <div class="ph">Property frame</div>
-                <div class="ph">Lifestyle frame</div>
-                <div class="ph">Reel</div>
-                <div class="ph wide" style="aspect-ratio:16/9">Instagram grid screenshot</div>
-                <div class="ph" style="aspect-ratio:auto">Detail shot</div>
-            </div>
-            <div class="next" data-case="destiny"><small>Next project</small><span class="display">Destiny Travels
-                    →</span></div>
-        </div>
-    </div>
-
-    <div class="case" id="case-destiny">
-        <div class="case-inner">
-            <div class="tag">Case study (03)</div>
-            <h1 class="display">Destiny Travels &amp; Tours</h1>
-            <div class="meta">
-                <div><small>Year</small><span>2026</span></div>
-                <div><small>Role</small><span>Content strategy, founder reels, brand refresh</span></div>
-                <div><small>Category</small><span>Premium Car &amp; Coach Rental</span></div>
-                <div><small>Status</small><span>Retainer</span></div>
-            </div>
-            <div class="ph hero-media">Hero visual — the 2.2M-view reel</div>
-            <div class="block">
-                <h4>Challenge</h4>
-                <p>An 80+ vehicle fleet trusted by large corporates, with almost no brand presence online. The account
-                    had 200 followers, and decision-makers had no way to see the scale and reliability behind the name.
-                </p>
-            </div>
-            <div class="block">
-                <h4>Insight</h4>
-                <p>In a B2B business, trust is built by faces, not fleets. Founder-led reels and behind-the-scenes looks
-                    at the operation made the company feel real — and gave people something to share.</p>
-            </div>
-            <div class="block">
-                <h4>What we did</h4>
-                <ul>
-                    <li>A 2-month Instagram content plan</li>
-                    <li>Founder reel scripts and shoot plans</li>
-                    <li>A refreshed set of brand guidelines with a branded outro card</li>
-                    <li>Captions for every post</li>
-                </ul>
-            </div>
-            <div class="block">
-                <h4>Result</h4>
-                <div class="results">
-                    <div><b>200 → 4,467</b><span>followers (+2,133%, about 22×)</span></div>
-                    <div><b>2.2M</b><span>views on the top reel</span></div>
-                    <div><b>8 posts</b><span>all of it — quality over volume</span></div>
-                </div>
-            </div>
-            <div class="gallery">
-                <div class="ph">The 2.2M reel</div>
-                <div class="ph">Founder reel</div>
-                <div class="ph">Fleet BTS reel</div>
-                <div class="ph wide" style="aspect-ratio:16/9">Follower growth screenshot</div>
-                <div class="ph" style="aspect-ratio:auto">Brand guidelines + outro card</div>
-            </div>
-            <div class="next" data-case="rua"><small>Next project</small><span class="display">RUA by Juhi →</span>
-            </div>
-        </div>
-    </div>
 
     <script>
         /* live Mumbai + Dubai clocks */
@@ -1812,22 +1726,6 @@
             fit(); addEventListener('resize', fit); addEventListener('load', fit);
         })();
 
-        /* case study overlays */
-        const closeBtn = document.getElementById('closeCase');
-        let current = null;
-        function openCase(id) {
-            if (current) current.classList.remove('open');
-            current = document.getElementById('case-' + id);
-            current.classList.add('open'); current.scrollTop = 0;
-            closeBtn.hidden = false; document.body.style.overflow = 'hidden';
-        }
-        function closeCase() {
-            if (!current) return; current.classList.remove('open'); current = null;
-            closeBtn.hidden = true; document.body.style.overflow = '';
-        }
-        document.querySelectorAll('[data-case]:not(.soon)').forEach(el => el.addEventListener('click', () => openCase(el.dataset.case)));
-        closeBtn.addEventListener('click', closeCase);
-        addEventListener('keydown', e => { if (e.key === 'Escape') closeCase() });
 
         /* ================= PROJECT PAGES + STAIRCASE TRANSITION ================= */
         (function () {
