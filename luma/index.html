@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Luma × Novu — Case Study · Aarin Redij</title>
     <meta name="description"
-        content="Content for a boutique Alibaug villa and its restaurant Novu, built around the weekend, not the property.">
+        content="Content for a boutique Alibaug villa and its restaurant Novu, built around the weekend, not the property. One reel at 165K views.">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.aarinredij.work/luma/">
     <meta property="og:title" content="Luma × Novu — Case Study · Aarin Redij">
-    <meta property="og:description" content="Content for a boutique Alibaug villa and its restaurant Novu, built around the weekend, not the property.">
+    <meta property="og:description" content="Content for a boutique Alibaug villa and its restaurant Novu, built around the weekend, not the property. One reel at 165K views.">
     <meta property="og:image" content="https://www.aarinredij.work/images/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -499,6 +499,7 @@
                 padding-bottom: 6px
             }
             .reels .slot { scroll-snap-align: start }
+            .reels { scroll-padding-inline: var(--pad) }
             .reels-head { padding-top: 84px }
             .story { grid-template-columns: 1fr; gap: 28px; padding: 84px var(--pad) }
             .res-grid { grid-template-columns: 1fr; gap: 36px }
@@ -523,6 +524,11 @@
         }
             @media (max-width:380px) { nav { gap: 10px; font-size: 11px } }
     
+
+        .rc { display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+        .rcap { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink) }
+        .rcap span { white-space: nowrap }
+        @media (max-width:860px) { .reels .rc { scroll-snap-align: start } }
         /* ---------- phone: solid header, full-screen menu, touch-friendly cards ---------- */
         .menu-btn { display: none }
 
@@ -671,9 +677,9 @@
         <span class="tag">Tap a reel for sound</span>
     </div>
     <div class="reels">
-        <figure class="slot reel reveal" data-src="../images/luma/reel-1" data-label="Reel 1"></figure>
-        <figure class="slot reel reveal" data-src="../images/luma/reel-2" data-label="Reel 2"></figure>
-        <figure class="slot reel reveal" data-src="../images/luma/reel-3" data-label="Reel 3"></figure>
+        <div class="rc"><figure class="slot reel reveal" data-src="../images/luma/reel-1" data-label="Reel 1"></figure><p class="rcap">01 · Shades of Luma</p></div>
+        <div class="rc"><figure class="slot reel reveal" data-src="../images/luma/reel-2" data-label="Reel 2"></figure><p class="rcap">02 · Novu, on the table</p></div>
+        <div class="rc"><figure class="slot reel reveal" data-src="../images/luma/reel-3" data-label="Reel 3"></figure><p class="rcap">03 · Christmas at Luma <span>165K views</span></p></div>
     </div>
 
     <!-- PROBLEM / ANGLE -->
@@ -720,8 +726,8 @@
         <div class="tag">Result</div>
         <h2 class="reveal">The weekend became the story.</h2>
         <div class="res-grid reveal">
-            <div><b>Villa + Novu</b><span>one content system across the stay and the table</span></div>
-            <div><b>A full season</b><span>of campaigns, planned and run end to end</span></div>
+            <div><b>165K</b><span>views on a single reel</span></div>
+            <div><b>945</b><span>likes on that reel</span></div>
             <div><b>One voice</b><span>calm, premium captions on every post</span></div>
         </div>
     </section>
